@@ -1,4 +1,6 @@
+// src/components/navbar.jsx
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 import alogo from "../assets/alogo.png";
 
@@ -14,25 +16,24 @@ export default function Navbar() {
 
   return (
     <>
-      {}
       <div className={`nav-logo-fixed ${scrolled ? "scrolled" : ""}`}>
-        <img src={alogo} alt="Logo" />
+        <Link to="/">
+          <img src={alogo} alt="Logo" />
+        </Link>
       </div>
 
-      {}
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <ul className="nav-center">
-          <li>Home</li>
-          <li>Explore</li>
-          <li>Library</li>
-          <li>Settings</li>
+          <li><Link to="/">Home</Link></li>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#library">Library</a></li>
+          <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
 
-      {}
       <div className={`auth-bar ${scrolled ? "scrolled" : ""}`}>
-        <button className="login-btn">Login</button>
-        <button className="signup-btn">Sign Up</button>
+        <Link className="login-btn" to="/login">Login</Link>
+        <Link className="signup-btn" to="/signup">Sign Up</Link>
       </div>
     </>
   );

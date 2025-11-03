@@ -1,5 +1,4 @@
-/* MusicTiles.css */
-/* Root */
+
 .music-tiles-root {
   display: flex;
   flex-direction: column;
@@ -7,7 +6,6 @@
 }
 
 
-/* Row */
 .music-row {
   margin: 0;
   padding: 0;
@@ -20,7 +18,7 @@
 }
 
 
-/* Header */
+
 .row-header {
   display: flex;
   align-items: center;
@@ -53,21 +51,21 @@
 .nav-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
 
-/* Scroller */
+
 .slider-container { position: relative; }
 .slider {
   overflow-x: auto;
-  overflow-y: visible;           /* let raised tiles render above track */
+  overflow-y: visible;          
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-padding-left: 16px;
   overscroll-behavior-x: contain;
   padding: 6px 8px;
   margin: 0;
-  scrollbar-width: none;         /* Firefox */
-  -ms-overflow-style: none;      /* IE/Edge legacy */
+  scrollbar-width: none;       
+  -ms-overflow-style: none;      
 }
-.slider::-webkit-scrollbar { display: none; } /* WebKit */
+.slider::-webkit-scrollbar { display: none; } 
 .slider::after {
   content: "";
   position: absolute; top: 0; right: 0; width: 40px; height: 100%;
@@ -76,16 +74,15 @@
 }
 
 
-/* Track */
+
 .slider-track {
   display: flex;
   gap: 16px;
   padding: 6px 8px 8px 8px;
-  overflow: clip;                /* paint-only, no new scroll ctx */
+  overflow: clip;               
 }
 
 
-/* Tile */
 .music-tile {
   --br: 14px;
   position: relative;
@@ -96,15 +93,15 @@
   color: inherit;
   border-radius: var(--br);
   will-change: transform;
-  isolation: isolate;            /* own stacking context */
+  isolation: isolate;           
   z-index: 0;
-  overflow: hidden;              /* keep scale inside */
+  overflow: hidden;             
 }
 .music-tile:hover,
 .music-tile:focus-within { z-index: 3; }
 
 
-/* Media */
+
 .tile-media {
   position: relative;
   z-index: 1;
@@ -130,7 +127,7 @@
 }
 
 
-/* Hover elevate + outline that doesn't resize */
+
 .music-tile:hover .tile-media,
 .music-tile:focus-visible .tile-media {
   transform: scale(1.06);
@@ -141,7 +138,6 @@
 }
 
 
-/* Badges */
 .explicit-badge,
 .duration-badge {
   position: absolute; top: 8px;
@@ -156,7 +152,6 @@
 .duration-badge { right: 8px; }
 
 
-/* Caption panel (glass) */
 .tile-info {
   position: absolute;
   left: 8px;
@@ -178,7 +173,7 @@
   transform: translateY(16px);
   opacity: 0;
   transition: transform .22s ease, opacity .22s ease;
-  pointer-events: auto;          /* allow clicking play */
+  pointer-events: auto;          
 }
 .music-tile:hover .tile-info,
 .music-tile:focus-within .tile-info {
@@ -188,7 +183,6 @@
 .tile-info-text { min-width: 0; }
 
 
-/* Play button inside caption */
 .play-btn.in-info {
   position: static;
   height: 46px;
@@ -208,7 +202,6 @@
 .play-btn.in-info svg { width: 18px; height: 18px; fill: currentColor; margin-left: 1px; }
 
 
-/* Info text */
 .tile-title {
   margin: 0;
   font-size: .98rem;
@@ -240,7 +233,6 @@
 }
 
 
-/* Progress */
 .scroll-progress { padding: 6px 12px 0; }
 .progress-bar {
   width: 100%;
@@ -259,7 +251,7 @@
 }
 
 
-/* Responsive */
+
 @media (max-width: 900px) {
   .music-tile { width: 200px; }
   .tile-img   { height: 200px; }
@@ -272,15 +264,13 @@
 }
 
 
-/* -------- Light theme overrides for white section -------- */
 
-/* Dark title text and no glow on white */
 .music-tiles-section .row-title {
   color: #0a0a0a;
   text-shadow: none;
 }
 
-/* Light nav buttons on white */
+
 .music-tiles-section .row-controls .nav-btn {
   border: 1px solid rgba(10, 18, 40, 0.15);
   background: #f7f9fc;
@@ -293,12 +283,12 @@
   box-shadow: 0 8px 20px rgba(10, 18, 40, 0.12);
 }
 
-/* Light edge fade for scroller */
+
 .music-tiles-section .slider::after {
   background: linear-gradient(270deg, rgba(255,255,255,0.9), rgba(255,255,255,0));
 }
 
-/* Subtle progress bar track on white */
+
 .music-tiles-section .progress-bar {
   background: rgba(10, 18, 40, 0.08);
 }
