@@ -1,8 +1,21 @@
+/* Variables */
 .signup {
   --brand-font: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --primary-gradient: linear-gradient(135deg, #27d0ff 0%, #6a68ff 52%, #ff6db4 100%);
-  --dark-bg: radial-gradient(circle at top left, rgba(0, 191, 255, 0.12), transparent 60%),
-             linear-gradient(135deg, #050505, #080a0d, #0a0c10);
+  --primary: #27d0ff;
+  --secondary: #6a68ff;
+  --accent: #ff6db4;
+  --success: #1db954;
+  --dark-bg: radial-gradient(
+      circle at top right,
+      rgba(106, 104, 255, 0.08),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(39, 208, 255, 0.06),
+      transparent 50%
+    ),
+    linear-gradient(135deg, #050505, #080a0d, #0a0c10);
 
   position: relative;
   isolation: isolate;
@@ -11,170 +24,1129 @@
   min-height: 100vh;
   color: #e6f2ff;
   background: var(--dark-bg);
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-attachment: fixed;
   overflow-x: hidden;
   font-family: var(--brand-font);
-  animation: fadeIn 1.2s ease-out;
 }
 
-/* 🎭 Scoped DarkVeil */
 .signup .darkveil-bg {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: -1;
   pointer-events: none;
 }
 
-/* Main */
 .signup-main {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 1.5rem;
   z-index: 10;
-  margin-top: 120px;
+  margin-top: 60px;
+  margin-bottom: 2rem;
 }
 
 .signup-container {
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 3rem;
-  max-width: 420px;
+  position: relative;
+  background: rgba(8, 12, 20, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  max-width: 600px;
   width: 100%;
-  text-align: center;
-  box-shadow: 0 10px 40px rgba(0, 191, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 0.5px rgba(255, 255, 255, 0.03);
+  overflow: visible;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signup-container:hover {
+  transform: translateY(-4px);
+}
+
+.gradient-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    transparent,
+    var(--primary),
+    var(--secondary),
+    var(--accent),
+    transparent
+  );
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.4;
+  animation: gradientRotate 6s ease infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientRotate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, var(--primary), transparent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat 8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1s);
+  left: calc(10% + var(--i) * 10%);
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(100%) scale(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  50% { transform: translateY(-100%) scale(1); opacity: 0.8; }
+  90% { opacity: 0.3; }
+}
+
+/* Progress Bar */
+.progress-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.4);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.progress-step.active .step-circle {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 20px rgba(39, 208, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 0.5rem;
   position: relative;
   overflow: hidden;
 }
 
-.signup-container::before {
+.progress-step.active .step-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  animation: progressFill 0.6s ease forwards;
+}
+
+@keyframes progressFill {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* Step Content */
+.step-content {
+  min-height: 400px;
+  overflow: visible;
+  position: relative;
+  z-index: 1;
+}
+
+.step-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+.step-subtitle {
+  font-size: 0.95rem;
+  opacity: 0.75;
+  margin-bottom: 2rem;
+  color: #b8d4f1;
+  text-align: center;
+}
+
+/* Form Elements */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #d6ecff;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.3px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #e6f2ff;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.form-input:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.form-input:focus {
+  border-color: transparent;
+  background: rgba(39, 208, 255, 0.04);
+  box-shadow: 0 0 0 2px rgba(39, 208, 255, 0.1),
+    0 4px 12px rgba(39, 208, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Enhanced Date Input Styling */
+.date-input {
+  color-scheme: dark;
+  position: relative;
+}
+
+.date-input::-webkit-datetime-edit {
+  padding: 0;
+  color: #e6f2ff;
+}
+
+.date-input::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+.date-input::-webkit-datetime-edit-text {
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 0.3em;
+}
+
+.date-input::-webkit-datetime-edit-month-field {
+  color: #e6f2ff;
+  font-weight: 400;
+}
+
+.date-input::-webkit-datetime-edit-day-field {
+  color: #e6f2ff;
+  font-weight: 400;
+}
+
+.date-input::-webkit-datetime-edit-year-field {
+  color: #e6f2ff;
+  font-weight: 400;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.date-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background: rgba(39, 208, 255, 0.15);
+  transform: scale(1.1);
+}
+
+.date-input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.date-input:invalid::-webkit-datetime-edit {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Gender Options */
+.gender-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.gender-btn {
+  padding: 0.875rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gender-btn:hover {
+  border-color: rgba(39, 208, 255, 0.3);
+  background: rgba(39, 208, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gender-btn.active {
+  border-color: var(--primary);
+  background: rgba(39, 208, 255, 0.15);
+  color: var(--primary);
+  box-shadow: 0 0 20px rgba(39, 208, 255, 0.2);
+}
+
+/* Language Selection Grid */
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.language-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.language-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.language-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+}
+
+.language-card {
+  position: relative;
+  padding: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60px;
+}
+
+.language-card:hover:not(.disabled) {
+  border-color: rgba(39, 208, 255, 0.4);
+  background: rgba(39, 208, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.language-card.selected {
+  border-color: var(--success);
+  background: rgba(29, 185, 84, 0.15);
+  color: var(--success);
+  box-shadow: 0 4px 20px rgba(29, 185, 84, 0.3);
+}
+
+.language-card.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.check-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Singer Selection Grid */
+.singer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.singer-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.singer-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.singer-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+}
+
+.singer-card {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  padding: 0;
+}
+
+.singer-card:hover:not(.disabled) {
+  border-color: rgba(39, 208, 255, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(39, 208, 255, 0.2);
+}
+
+.singer-card.selected {
+  border-color: var(--success);
+  box-shadow: 0 8px 30px rgba(29, 185, 84, 0.4);
+}
+
+.singer-card.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.singer-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.singer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.singer-card:hover:not(.disabled) .singer-image img {
+  transform: scale(1.1);
+}
+
+.selected-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 185, 84, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon-large {
+  font-size: 3rem;
+  color: white;
+  animation: checkPop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.singer-name {
+  display: block;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e6f2ff;
+}
+
+/* Button Styling */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.button-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.back-btn {
+  padding: 1rem 1.5rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transform: translateX(-4px);
+}
+
+.back-btn-full {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn-full:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transform: translateX(-4px);
+}
+
+.next-btn,
+.signup-btn {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  padding: 1.1rem 2rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(39, 208, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.signup-btn {
+  width: 100%;
+}
+
+.next-btn:hover:not(:disabled),
+.signup-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(39, 208, 255, 0.4);
+}
+
+.next-btn:active:not(:disabled),
+.signup-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  background: linear-gradient(135deg, #1a9ccc, #5550cc);
+}
+
+.next-btn:disabled,
+.signup-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Equalizer Icon */
+.equalizer-icon {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.equalizer-icon .bar {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 2px;
+  transform-origin: bottom;
+  animation: quickWave 1.2s ease-in-out infinite;
+}
+
+.equalizer-icon .bar:nth-child(1) {
+  animation-delay: 0s;
+  height: 50%;
+}
+
+.equalizer-icon .bar:nth-child(2) {
+  animation-delay: 0.15s;
+  height: 80%;
+}
+
+.equalizer-icon .bar:nth-child(3) {
+  animation-delay: 0.3s;
+  height: 100%;
+}
+
+.equalizer-icon .bar:nth-child(4) {
+  animation-delay: 0.45s;
+  height: 70%;
+}
+
+.equalizer-icon .bar:nth-child(5) {
+  animation-delay: 0.6s;
+  height: 40%;
+}
+
+@keyframes quickWave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1.2); }
+}
+
+/* Shimmer Effect */
+.btn-shimmer {
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  50%, 100% { left: 200%; }
+}
+
+/* Divider */
+.divider-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.divider-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+}
+
+/* Google Button */
+.google-btn {
+  position: relative;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6f2ff;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  padding: 0.875rem 1.2rem;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.google-btn-glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(
+    circle,
+    rgba(39, 208, 255, 0.15),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.google-btn:hover .google-btn-glow {
+  opacity: 1;
+}
+
+.google-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(39, 208, 255, 0.15);
+  border-color: rgba(39, 208, 255, 0.4);
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Login Link */
+.login-link-section {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.login-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-link:hover {
+  color: var(--secondary);
+}
+
+/* Custom React DatePicker Styling */
+.react-datepicker-wrapper {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
+
+/* Calendar Icon - PURE WHITE */
+.react-datepicker__calendar-icon {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.react-datepicker__calendar-icon:hover {
+  background: rgba(39, 208, 255, 0.15);
+  border-radius: 6px;
+  transform: scale(1.1);
+}
+
+/* Custom Calendar Popup with Gradient Top Border */
+.react-datepicker {
+  background: rgba(8, 12, 20, 0.95) !important;
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1.5px solid rgba(39, 208, 255, 0.3) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(39, 208, 255, 0.2) !important;
+  font-family: var(--brand-font) !important;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient Top Border */
+.react-datepicker::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--primary-gradient);
-  animation: waveform 2s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+  background-size: 200% 100%;
+  animation: gradientSlide 3s ease infinite;
+  border-radius: 16px 16px 0 0;
 }
 
-@keyframes waveform {
-  0%, 100% { transform: scaleX(0.5); opacity: 0.5; }
-  50% { transform: scaleX(1); opacity: 1; }
+@keyframes gradientSlide {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-.signup-title {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  color: #e8f5ff;
-  text-shadow: 0 0 10px rgba(0, 191, 255, 0.25);
+/* Calendar Header */
+.react-datepicker__header {
+  background: linear-gradient(135deg, rgba(39, 208, 255, 0.1), rgba(106, 104, 255, 0.1)) !important;
+  border-bottom: 1.5px solid rgba(39, 208, 255, 0.2) !important;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 1rem 0.5rem 0.5rem !important;
+  margin-top: 4px;
 }
 
-.signup-subtitle {
-  font-size: 1rem;
-  opacity: 0.9;
-  margin-bottom: 2rem;
-  color: #c3d2e3;
+/* Month/Year Text */
+.react-datepicker__current-month {
+  color: #e6f2ff !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.75rem !important;
+  text-shadow: 0 0 10px rgba(39, 208, 255, 0.3);
 }
 
-.signup-form {
+/* Navigation Arrows */
+.react-datepicker__navigation {
+  top: 1.25rem !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.3s ease !important;
+}
+
+.react-datepicker__navigation:hover {
+  background: rgba(39, 208, 255, 0.2) !important;
+  transform: scale(1.1);
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: #27d0ff !important;
+  border-width: 2px 2px 0 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+/* Day Names */
+.react-datepicker__day-names {
+  margin-top: 0.75rem !important;
+}
+
+.react-datepicker__day-name {
+  color: rgba(39, 208, 255, 0.7) !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  width: 2.5rem !important;
+  line-height: 2.5rem !important;
+  margin: 0.25rem !important;
+}
+
+/* Month Container */
+.react-datepicker__month {
+  margin: 0.5rem !important;
+}
+
+/* Individual Day Cells */
+.react-datepicker__day {
+  color: #e6f2ff !important;
+  width: 2.5rem !important;
+  line-height: 2.5rem !important;
+  margin: 0.25rem !important;
+  border-radius: 8px !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.react-datepicker__day:hover {
+  background: rgba(39, 208, 255, 0.2) !important;
+  color: #27d0ff !important;
+  transform: scale(1.1);
+}
+
+/* Today's Date */
+.react-datepicker__day--today {
+  border: 2px solid rgba(39, 208, 255, 0.5) !important;
+  background: rgba(39, 208, 255, 0.1) !important;
+  font-weight: 600 !important;
+  color: #27d0ff !important;
+}
+
+/* Selected Date */
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: linear-gradient(135deg, #27d0ff, #6a68ff) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(39, 208, 255, 0.4) !important;
+  border: none !important;
+}
+
+.react-datepicker__day--selected:hover,
+.react-datepicker__day--keyboard-selected:hover {
+  background: linear-gradient(135deg, #1a9ccc, #5550cc) !important;
+  transform: scale(1.1);
+}
+
+/* Outside Month Days */
+.react-datepicker__day--outside-month {
+  color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Disabled Days */
+.react-datepicker__day--disabled {
+  color: rgba(255, 255, 255, 0.2) !important;
+  cursor: not-allowed !important;
+}
+
+.react-datepicker__day--disabled:hover {
+  background: rgba(255, 255, 255, 0.02) !important;
+  transform: none !important;
+}
+
+/* Weekend Days Highlight */
+.react-datepicker__day--weekend {
+  color: rgba(255, 107, 180, 0.8) !important;
+}
+
+/* Dropdown Selects (Month/Year) - REMOVE SCROLLBARS */
+.react-datepicker__month-select,
+.react-datepicker__year-select {
+  background: rgba(8, 12, 20, 0.9) !important;
+  color: #e6f2ff !important;
+  border: 1.5px solid rgba(39, 208, 255, 0.3) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE/Edge */
+}
+
+/* Hide scrollbars in WebKit browsers */
+.react-datepicker__month-select::-webkit-scrollbar,
+.react-datepicker__year-select::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.react-datepicker__month-select:hover,
+.react-datepicker__year-select:hover {
+  border-color: #27d0ff !important;
+  box-shadow: 0 0 10px rgba(39, 208, 255, 0.2) !important;
+}
+
+.react-datepicker__month-select:focus,
+.react-datepicker__year-select:focus {
+  outline: none !important;
+  border-color: #27d0ff !important;
+  box-shadow: 0 0 15px rgba(39, 208, 255, 0.3) !important;
+}
+
+/* Dropdown Options */
+.react-datepicker__month-option,
+.react-datepicker__year-option {
+  background: rgba(8, 12, 20, 0.95) !important;
+  color: #e6f2ff !important;
+  padding: 0.5rem !important;
+}
+
+.react-datepicker__month-option:hover,
+.react-datepicker__year-option:hover {
+  background: rgba(39, 208, 255, 0.2) !important;
+  color: #27d0ff !important;
+}
+
+/* Triangle Pointer */
+.react-datepicker__triangle {
+  display: none !important;
+}
+
+/* Popper */
+.react-datepicker-popper {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
+
+.react-datepicker-popper[data-placement^="bottom"] {
+  padding-top: 10px !important;
+  margin-top: 0 !important;
+}
+
+.react-datepicker-popper[data-placement^="top"] {
+  padding-bottom: 10px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Portal */
+.react-datepicker__portal {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  z-index: 99999;
   display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  justify-content: center;
 }
 
-.form-group {
-  text-align: left;
+/* Animation for calendar popup */
+@keyframes datepickerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.form-label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  color: #d6ecff;
-}
-
-.form-input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #e6f2ff;
-  font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-input:focus {
-  outline: none;
-  border-color: #27d0ff;
-  box-shadow: 0 0 10px rgba(39, 208, 255, 0.3);
-}
-
-.form-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* ✅ Scoped button */
-.signup .signup-btn-main {
-  background: linear-gradient(135deg, #ff6db4, #6a68ff);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 50px;
-  font-weight: 600;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 109, 180, 0.3);
-  margin-top: 1rem;
-}
-
-.signup .signup-btn-main:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 109, 180, 0.4);
-  background: linear-gradient(135deg, #ff7fc5, #7a75ff);
-}
-
-.signup-links {
-  margin-top: 2rem;
-}
-
-.link {
-  color: #27d0ff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.link:hover {
-  color: #6a68ff;
-}
-
-/* Animation */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.react-datepicker {
+  animation: datepickerFadeIn 0.3s ease-out;
 }
 
 /* Responsive */
 @media (max-width: 720px) {
   .signup-main {
-    margin-top: 80px;
+    margin-top: 40px;
     padding: 1rem;
   }
+
   .signup-container {
-    padding: 2rem;
+    padding: 2rem 1.5rem;
   }
-  .signup-title {
-    font-size: clamp(1.5rem, 6vw, 2rem);
+
+  .form-grid {
+    grid-template-columns: 1fr;
   }
+
+  .gender-options {
+    grid-template-columns: 1fr;
+  }
+
+  .language-grid,
+  .singer-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    max-height: 280px;
+  }
+
+  .step-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .particle {
+    display: none;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .back-btn {
+    order: 2;
+  }
+
+  .next-btn {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .step-title {
+    font-size: 1.5rem;
+  }
+
+  .language-grid,
+  .singer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ensure signup form button overrides navbar button */
+.signup form .signup-btn,
+.signup .button-group-vertical .signup-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1.1rem 2rem !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+  width: 100% !important;
+  box-shadow: 0 4px 20px rgba(39, 208, 255, 0.25) !important;
+}
+
+.signup form .signup-btn:hover,
+.signup .button-group-vertical .signup-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(39, 208, 255, 0.4) !important;
+  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+}
+
+.signup form .signup-btn:active {
+  transform: translateY(0) scale(0.97) !important;
+  background: linear-gradient(135deg, #1a9ccc, #5550cc) !important;
 }

@@ -151,3 +151,34 @@
 .nav-logo-fixed.scrolled img {
   filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 10px rgba(0, 191, 255, 0.45));
 }
+
+/* Auth Bar Buttons - More Specific Selectors */
+.auth-bar .login-btn,
+.auth-bar .signup-btn {
+  background: transparent;
+  border: none;
+  color: #e8f5ff;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.auth-bar .login-btn:hover {
+  color: #00bfff;
+  transform: scale(1.05);
+}
+
+.auth-bar .signup-btn {
+  background: rgba(0, 191, 255, 0.2);
+  border: 1px solid rgba(0, 191, 255, 0.4);
+}
+
+.auth-bar .signup-btn:hover {
+  background: rgba(0, 191, 255, 0.3);
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
+  transform: scale(1.08);
+}
+  
