@@ -1,0 +1,243 @@
+/* ===== General Layout ===== */
+.main-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: #f0f6ff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.darkveil-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  position: fixed;
+  top: 10px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  width: 270px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  z-index: 10000;
+  transition: all 0.3s ease;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e8f5ff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: 100%;
+}
+
+.search-bar:hover {
+  background: rgba(0, 191, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.35);
+  transform: scale(1.02);
+}
+
+/* ===== Music Section ===== */
+.music-section {
+  position: relative;
+  z-index: 5;
+  margin-top: 120px;
+  padding: 20px 0 80px; /* ✅ removed side padding to avoid edge clipping */
+  overflow: visible;
+  background: transparent;
+}
+
+/* ===== Row Header ===== */
+.row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 60px 18px 60px; /* ✅ aligns row title nicely */
+  background: transparent;
+}
+
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #e8f5ff;
+  text-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+}
+
+/* ===== Scroll Area ===== */
+.scroll-area {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+  padding: 20px 60px; /* ✅ gives side breathing room */
+  scrollbar-width: none;
+  position: relative;
+  background: transparent;
+  z-index: 2;
+}
+
+.scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Music Tile ===== */
+.music-tile {
+  flex: 0 0 auto;
+  width: 210px;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+  z-index: 1;
+  background: transparent;
+}
+
+.music-tile:hover {
+  transform: translateY(-6px) scale(1.03); /* ✅ smooth subtle hover */
+  z-index: 10;
+  filter: brightness(1.05);
+}
+
+/* ===== Tile Media ===== */
+.tile-media {
+  position: relative;
+  border-radius: 20px;
+  overflow: visible; /* ✅ allow glow to expand */
+  background: transparent;
+  border: 1px solid rgba(0, 191, 255, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 191, 255, 0.12);
+  transition: all 0.35s ease;
+}
+
+.music-tile:hover .tile-media {
+  box-shadow: 0 6px 22px rgba(0, 191, 255, 0.3),
+              0 0 10px rgba(0, 191, 255, 0.35);
+  border-color: rgba(0, 191, 255, 0.45);
+}
+
+.tile-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.music-tile:hover .tile-img {
+  transform: scale(1.02); /* ✅ reduced zoom */
+  filter: brightness(1.08);
+}
+
+.tile-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* ===== Info Section ===== */
+.tile-info {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 15, 25, 0.55);
+  border: 1px solid rgba(0, 191, 255, 0.25);
+  border-radius: 16px;
+  padding: 10px 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.music-tile:hover .tile-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Text ===== */
+.tile-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 0 6px rgba(0, 191, 255, 0.25);
+}
+
+.tile-artist {
+  font-size: 0.85rem;
+  color: #a9c7ff;
+  margin: 2px 0 0 0;
+}
+
+/* ===== Play Button ===== */
+.play-btn.in-info {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #27d0ff 0%, #6a68ff 50%, #ff6db4 100%);
+  color: white;
+  box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.play-btn.in-info:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 22px rgba(39, 208, 255, 0.6);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .music-tile {
+    width: 160px;
+  }
+
+  .tile-img {
+    height: 160px;
+  }
+
+  .search-bar {
+    width: 200px;
+    height: 46px;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .scroll-area {
+    padding: 20px 24px;
+  }
+
+  .row-header {
+    margin: 0 24px 18px 24px;
+  }
+}

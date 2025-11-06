@@ -1,11 +1,11 @@
-// src/components/navbar.jsx
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import alogo from "../assets/alogo.png";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -13,6 +13,9 @@ export default function Navbar() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Hide auth bar on explore page
+  const isMainPage = location.pathname === "/explore";
 
   return (
     <>
@@ -25,16 +28,19 @@ export default function Navbar() {
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <ul className="nav-center">
           <li><Link to="/">Home</Link></li>
-          <li><a href="#explore">Explore</a></li>
+          <li><Link to="/explore">Explore</Link></li>
           <li><a href="#library">Library</a></li>
           <li><a href="#settings">Settings</a></li>
         </ul>
       </nav>
 
-      <div className={`auth-bar ${scrolled ? "scrolled" : ""}`}>
-        <Link className="login-btn" to="/login">Login</Link>
-        <Link className="signup-btn" to="/signup">Sign Up</Link>
-      </div>
+      {/* 👇 Only show login/signup on other pages */}
+      {!isMainPage && (
+        <div className={`auth-bar ${scrolled ? "scrolled" : ""}`}>
+          <Link className="login-btn" to="/login">Login</Link>
+          <Link className="signup-btn" to="/signup">Sign Up</Link>
+        </div>
+      )}
     </>
   );
 }
