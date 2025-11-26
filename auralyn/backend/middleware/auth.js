@@ -1,3 +1,4 @@
+//D:\Auralyn-\auralyn\backend\middleware\auth.js
 const { verifyToken } = require("../utils/jwt");
 
 function requireAuth(req, res, next) {
