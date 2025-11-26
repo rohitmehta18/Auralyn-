@@ -14,14 +14,38 @@ export default function Login() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Logging in with:", { email, password });
-  };
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log("Logging in with:", { email, password });
+  // };
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  const res = await fetch("http://localhost:5000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ identifier: email, password })
+  });
+
+  // const data = await res.json();
+  // console.log("Login:", data);
+  const data = await res.json();
+
+if (data.success) {
+  window.location.href = "/explore";
+} else {
+  alert(data.error || "Login failed");
+}
+
+};
+
+  // const handleGoogleLogin = () => {
+  //   console.log("Google login clicked");
+  // };
   const handleGoogleLogin = () => {
-    console.log("Google login clicked");
-  };
+  window.location.href = "http://localhost:5000/auth/google";
+};
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();

@@ -76,18 +76,53 @@ export default function Signup() {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Signup data:", {
-      firstName, lastName, dob, gender,
-      selectedLanguages, selectedSingers,
-      email, phone, password
-    });
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log("Signup data:", {
+  //     firstName, lastName, dob, gender,
+  //     selectedLanguages, selectedSingers,
+  //     email, phone, password
+  //   });
+  // };
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const payload = {
+    firstName,
+    lastName,
+    dob,
+    gender,
+    email,
+    phone,
+    password,
+    languages: selectedLanguages,
+    favoriteSingers: selectedSingers
   };
 
-  const handleGoogleSignup = () => {
-    console.log("Google signup clicked");
-  };
+  const res = await fetch("http://localhost:5000/api/auth/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(payload)
+  });
+
+  // const data = await res.json();
+  // console.log("Signup response:", data);
+  const data = await res.json();
+
+if (data.success) {
+  window.location.href = "/explore";
+} else {
+  alert(data.error || "Signup failed");
+}
+
+};
+  // const handleGoogleSignup = () => {
+  //   console.log("Google signup clicked");
+  // };
+const handleGoogleSignup = () => {
+  window.location.href = "http://localhost:5000/auth/google";
+};
 
   const canProceedStep1 = firstName && lastName && dob && gender;
   const canProceedStep2 = selectedLanguages.length === 3;
